@@ -28,6 +28,7 @@ abstract class BaseCategoryRequest extends BaseRequest
             'id' => 'identifier',
             'name' => 'title',
             'description' => 'details',
+            'image' => 'picture',
             'created_at' => 'createdDate',
             'updated_at' => 'lastChange',
             'deleted_at' => 'deletedDate',
@@ -38,7 +39,8 @@ abstract class BaseCategoryRequest extends BaseRequest
     {
         $attribute = [
             'title' => 'name',
-            'details' => 'description'
+            'details' => 'description',
+            'picture' => 'image'
         ];
         return isset($attribute[$index]) ? $attribute[$index] : null;
     }

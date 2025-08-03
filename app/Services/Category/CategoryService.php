@@ -32,6 +32,12 @@ class CategoryService
     {
         $data['slug'] = Str::slug($data['name']);
 
+        // Transform frontend field names to backend field names
+        if (isset($data['picture'])) {
+            $data['image'] = $data['picture'];
+            unset($data['picture']);
+        }
+
         $category = $this->categoryRepository->create($data);
         return new CategoryResource($category);
     }
@@ -40,6 +46,12 @@ class CategoryService
     {
         if (isset($data['name'])) {
             $data['slug'] = Str::slug($data['name']);
+        }
+
+        // Transform frontend field names to backend field names
+        if (isset($data['picture'])) {
+            $data['image'] = $data['picture'];
+            unset($data['picture']);
         }
 
         $category = $this->categoryRepository->update($category, $data);

@@ -29,7 +29,8 @@
         },
         "files":[ 
             "app/Helpers/response_functions.php",
-            "app/Helpers/upload_file.php"
+            "app/Helpers/upload_file.php",
+            "app/Helpers/image_helper.php"
         ]
     },
     "autoload-dev": {
